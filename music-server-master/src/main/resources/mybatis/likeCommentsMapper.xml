@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.musicserver.mapper.LikeCommentsMapper">
+
+    <resultMap id="BaseCoomMap" type="LikeComments">
+    <id property="likeCommId" column="likecomm_id"/>
+    <result property="likeUserId" column="likecomm_userid"/>
+    <result property="commId" column="likecomm_commid"/>
+    </resultMap>
+
+    <select id="findUserLikes" resultMap="BaseCoomMap" parameterType="Integer">
+        select *  from likecomment where likecomm_commid=#{commId} and likecomm_userid = #{userId}
+    </select>
+
+    <insert id="addLikeCommend" parameterType="int">
+        insert into likecomment (likecomm_commid,likecomm_userid) values (#{commId},#{userId})
+    </insert>
+
+    <delete id="delLikeCommend" parameterType="int">
+        delete from likecomment where likecomm_commid=#{commId} and likecomm_userid = #{userId}
+    </delete>
+
+</mapper>

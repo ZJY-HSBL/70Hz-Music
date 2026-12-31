@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.musicserver.mapper.SongMapper">
+
+    <resultMap id="SongOfUser" type="Song">
+        <result property="songId" column="usersong_songid"/>
+    </resultMap>
+
+    <resultMap id="SongMap" type="Song">
+        <result property="songId" column="song_id"/>
+        <result property="songName" column="song_name"/>
+        <result property="songSinger" column="song_singer"/>
+        <result property="songFilePath" column="song_filepath"/>
+        <result property="songAlbum" column="song_album"/>
+        <result property="songLyc" column="song_lyc"/>
+        <result property="pic" column="song_pic"/>
+        <result property="playCount" column="play_count"/>
+        <result property="style" column="style"/>
+        <association property="album" javaType="Album">
+            <id property="albumId" column="album_id"/>
+            <result property="albumName" column="album_name" />
+            <result property="albumImg" column="album_img" />
+        </association>
+        <association property="singer" javaType="Singer">
+            <id property="singerId" column="singer_id"/>
+            <result property="singerName" column="singer_name"/>
+        </association>
+    </resultMap>
+
+    <select id="queryAllSong" resultMap="SongMap" parameterType="int">
+          <include refid="songDetails"/> limit #{startIndex},#{pageSize}
+    </select>
+
+    <select id="countOfSongs" resultType="int">
+          select count(*)  from song
+    </select>
+
+    <select id="querySongOfList" resultMap="SongMap" parameterType="int">
+        <include refid="songDetails"/>
+        JOIN (
+            SELECT songlist_songid, MIN(songlist_id) AS position_id
+            FROM songlist WHERE songlist_listid=#{listId} GROUP BY songlist_songid
+        ) sl ON sl.songlist_songid=s.song_id
+        ORDER BY sl.position_id
+    </select>
+
+    <select id="querySongOfAlbum" resultMap="SongMap" parameterType="int">
+        <include refid="songDetails"/> where s.song_album=#{albumId}
+    </select>
+
+    <select id="querySongOfSinger" resultMap="SongMap" parameterType="int">
+        <include refid="songDetails"/> where song_singer=#{singerId}
+    </select>
+
+    <select id="querySongOfUser" resultMap="SongOfUser" parameterType="int">
+        select distinct usersong_songid from usersong where usersong_userid=#{userId}
+    </select>
+
+    <select id="querySongByName" resultMap="SongMap">
+        <include refid="songDetails"/> where song_name  like CONCAT('%',#{songName},'%')
+    </select>
+
+    <select id="querySongById" resultMap="SongMap">
+          <include refid="songDetails"/> where song_id=#{songId}
+    </select>
+
+    <select id="querySongOfUserStyle" resultMap="SongMap" >
+        <include refid="songDetails"/> where style like CONCAT('%',#{style},'%') limit 10;
+    </select>
+
+    <select id="getRankSongByCount" resultMap="SongMap">
+        <include refid="songDetails"/> ORDER BY play_count DESC LIMIT 30
+    </select>
+
+    <select id="getRandomSongByCount" resultMap="SongMap">
+        <include refid="songDetails"/>  ORDER BY rand() LIMIT 10
+    </select>
+
+    <insert id="addSongOfUser" parameterType="int">
+        INSERT INTO usersong(usersong_userid, usersong_songid)
+        SELECT #{userId}, #{songId} FROM DUAL WHERE NOT EXISTS (
+            SELECT 1 FROM usersong WHERE usersong_userid=#{userId} AND usersong_songid=#{songId}
+        )
+    </insert>
+
+    <delete id="delSongOfUser" parameterType="int">
+        delete from usersong where usersong_userid=#{userId} and usersong_songid=#{songId}
+    </delete>
+
+    <insert id="addSong" parameterType="Song">
+            insert into song(song_name, song_singer, song_filepath, song_album)
+            value (#{songName},#{songSinger},#{songFilePath},#{songAlbum})
+    </insert>
+
+    <update id="putSong" parameterType="Song">
+         update song set song_name=#{songName},song_singer=#{songSinger},song_filepath=#{songFilePath},song_album=#{songAlbum} where song_id=#{songId}
+    </update>
+
+    <update id="increasePlayCount" parameterType="Integer">
+        UPDATE song SET play_count = coalesce(play_count,0)+1 WHERE song_id = #{songId}
+    </update>
+
+    <delete id="delSong" parameterType="int">
+        delete from song where song_id=#{songId}
+    </delete>
+
+    <select id="findSongsByIds" resultMap="SongMap">
+        <include refid="songDetails"/>
+        WHERE s.song_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+        ORDER BY s.song_id
+    </select>
+
+    <sql id="songDetails">
+        SELECT s.*, a.album_id, a.album_name, a.album_img, si.singer_id, si.singer_name
+        FROM song s LEFT JOIN album a ON s.song_album=a.album_id
+        LEFT JOIN singer si ON s.song_singer=si.singer_id
+    </sql>
+    <select id="getAllSongByKeywords" resultMap="SongMap">
+        <include refid="songDetails"/>
+        <if test="keywords != null and keywords != ''">
+            WHERE s.song_name LIKE CONCAT('%',#{keywords},'%') OR si.singer_name LIKE CONCAT('%',#{keywords},'%')
+        </if>
+    </select>
+    <select id="selectAllSongBySingerIdAlias" resultMap="SongMap">
+        <include refid="songDetails"/> WHERE s.song_singer=#{singerId}
+    </select>
+    <select id="getASongBySongIdAlias" resultMap="SongMap">
+        <include refid="songDetails"/> WHERE s.song_id=#{id}
+    </select>
+</mapper>

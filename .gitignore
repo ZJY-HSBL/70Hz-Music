@@ -1,0 +1,43 @@
+# Local runtime, credentials and editor state
+.local/
+.idea/
+.vscode/
+*.iml
+*.log
+*.pid
+.env
+.env.*
+!.env.example
+**/application-local.*
+*.pem
+*.pfx
+*.key
+*.ini
+*.zip
+*.bak
+.DS_Store
+Thumbs.db
+
+# Dependencies and build output
+node_modules/
+dist/
+target/
+coverage/
+.vite/
+*.class
+
+# Private database exports, uploads, full tracks and local notes
+*.sql
+!/database/demo.sql
+/music-server-master/file/
+/music-server-master/img/
+/music-server-master/sql/
+/music-user/src/assets/music/
+*.mp3
+!/music-server-master/src/main/resources/static/demo/clip-*.mp3
+/*.doc
+/*.docx
+/本地音频清单.md
+/本地运行.md
+/接口文档.md
+/配置文件完成增删改查.md

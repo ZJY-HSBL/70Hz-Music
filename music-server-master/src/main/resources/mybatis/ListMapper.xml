@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.musicserver.mapper.ListsMapper">
+    <select id="getAllSongListByKeywords" resultType="map" parameterType="String">
+        SELECT
+        lists.list_id id,
+        lists.list_title title,
+        lists.list_userid userid,
+        lists.list_img img,
+        lists.list_details introduction,
+        lists.list_type style,
+        lists.list_playnum playnum,
+        lists.create_time createTime,
+        lists.update_time updataTime
+        FROM
+        lists
+        WHERE 1=1
+        <if test="keywords != null and keywords != '' ">
+            AND lists.list_title LIKE CONCAT('%',#{keywords},'%')
+            OR lists.list_type LIKE CONCAT('%',#{keywords},'%')
+        </if>
+    </select>
+
+    <select id="queryLists" resultMap="BaseListsMap" parameterType="int">
+        select *  from lists where list_type not In ("私藏","收藏","声入人心榜","特色音乐榜") limit #{startIndex},#{pageSize}
+    </select>
+
+    <select id="queryListsByType" resultMap="BaseListsMap" >
+        select *  from lists where list_type like CONCAT('%',#{listType},'%') limit #{startIndex},#{pageSize}
+    </select>
+
+    <select id="queryListsByUserStyle" resultMap="BaseListsMap" >
+        select *  from lists where list_type like CONCAT('%',#{listType},'%') limit 10;
+    </select>
+
+    <select id="queryUserLikeSong" resultMap="BaseListsMap" >
+        select *  from lists where list_type ="收藏" and list_userid = #{listUserid};
+    </select>
+
+    <select id="countOfList" resultType="int">
+        select count(*)  from lists where list_type not In ("私藏","收藏","声入人心榜","特色音乐榜");
+    </select>
+
+    <select id="countOfListByType" parameterType="String" resultType="int">
+        select count(*)  from lists where list_type like CONCAT('%',#{listType},'%')
+    </select>
+
+    <select id="queryListsByUserId" resultMap="BaseListsMap" parameterType="int">
+        select *  from lists where list_userid = #{userId}
+    </select>
+
+    <select id="queryListByName" resultMap="UserListMap">
+        select *  from lists left join user on list_userid=user_id where list_title  like CONCAT('%',#{listTitle},'%')
+    </select>
+
+    <resultMap id="BaseListsMap" type="Lists">
+        <id property="listId" column="list_id"/>
+        <result property="listTitle" column="list_title"/>
+        <result property="listImg" column="list_img"/>
+        <result property="listUserId" column="list_userid"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="listType" column="list_type"/>
+        <result property="listPlayNum" column="list_playnum"/>
+    </resultMap>
+
+    <select id="queryListById" parameterType="int" resultMap="UserListMap">
+        select *  from lists left join user on list_userid=user_id where list_id=#{listId}
+    </select>
+
+    <select id="topLists" resultMap="BaseListsMap">
+        SELECT * FROM lists where list_type not In ("私藏","收藏","声入人心榜","特色音乐榜") ORDER BY list_playnum desc LIMIT 10
+
+    </select>
+
+    <select id="randomList" resultMap="BaseListsMap">
+        SELECT * FROM lists where list_type not In ("私藏","收藏","声入人心榜","特色音乐榜") ORDER BY rand() LIMIT 10
+    </select>
+
+    <select id="rankTopLists" resultMap="BaseListsMap">
+        SELECT * FROM lists where list_type = "声入人心榜" ;
+    </select>
+
+    <select id="rankYearLists" resultMap="BaseListsMap">
+        SELECT * FROM lists where list_type = "特色音乐榜" ;
+    </select>
+
+    <select id="userOfList" resultMap="UserListMap" parameterType="int">
+       select * from lists l left join user u on l.list_userid=u.user_id where l.list_id=#{listId}
+    </select>
+
+    <select id="colListsByUserId" resultMap="BaseListsMap" >
+        select * from userlist left join lists on list_id=userlist_listid where userlist_userid=#{userId}
+    </select>
+    <resultMap id="UserListMap" type="Lists">
+        <id property="listId" column="list_id"/>
+        <result property="listTitle" column="list_title"/>
+        <result property="listImg" column="list_img"/>
+        <result property="createTime" column="create_time"/>
+        <result property="listUserId" column="list_userid"/>
+        <result property="listDetails" column="list_details"/>
+        <result property="listType" column="list_type"/>
+        <result property="listPlayNum" column="list_playnum"/>
+        <association property="user" javaType="User">
+            <id property="userId" column="user_id"/>
+            <result property="userName" column="user_name" />
+            <result property="userPhoto" column="user_photo" />
+        </association>
+    </resultMap>
+
+    <select id="isCol" resultType="int">
+        select exists(select 1 from userlist where userlist_listid=#{listId} and userlist_userid = #{userId})
+    </select>
+
+    <insert id="addCol">
+        insert into userlist (userlist_listid,userlist_userid) value (#{listId},#{userId})
+    </insert>
+
+    <delete id="delCol">
+        delete from userlist where userlist_listid =#{listId} and userlist_userid = #{userId}
+    </delete>
+
+    <insert id="addLists" parameterType="Lists" useGeneratedKeys="true" keyProperty="listId">
+        insert into lists (list_title, list_img, list_userid, create_time,list_details,list_type) values(#{listTitle},#{listImg},#{listUserId},now(),#{listDetails},#{listType})
+    </insert>
+
+    <update id="putLists" parameterType="Lists">
+        update lists set list_title=#{listTitle},list_img=#{listImg},list_details=#{listDetails},update_time=now(),list_type=#{listType} where list_id=#{listId}
+    </update>
+
+    <update id="incrementPlayNum" parameterType="int">
+        update lists set list_playnum=coalesce(list_playnum, 0) + 1 where list_id=#{listId}
+    </update>
+
+
+
+</mapper>

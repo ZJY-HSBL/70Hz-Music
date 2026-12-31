@@ -1,0 +1,12 @@
+* text=auto
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.vue text eol=lf
+*.java text eol=lf
+*.js text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.mp3 binary
+*.jpg binary
+*.png binary
+*.ico binary

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" font-family="sans-serif" fill="white">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#92dec5"/><stop offset="1" stop-color="#11958c"/></linearGradient></defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <circle cx="966" cy="243" r="117" fill="#fff1b0"/>
+  <circle cx="966" cy="243" r="155" stroke="#fff1b0" stroke-width="2" fill="none" opacity=".6"/>
+  <circle cx="966" cy="243" r="185" stroke="#fff1b0" stroke-width="1" fill="none" opacity=".5"/>
+  <path d="M0 366 Q166 319 360 348 T 740 360 T 1220 330 V620 H0Z" fill="#153449" fill-opacity="0.25"/>
+  <path d="M0 385 Q166 334 360 360 T 740 376 T 1220 353 V620 H0Z" fill="#153449" fill-opacity="0.34"/>
+  <path d="M0 404 Q166 349 360 372 T 740 392 T 1220 376 V620 H0Z" fill="#153449" fill-opacity="0.43"/>
+  <path d="M0 423 Q166 364 360 384 T 740 408 T 1220 399 V620 H0Z" fill="#153449" fill-opacity="0.52"/>
+  <path d="M0 442 Q166 379 360 396 T 740 424 T 1220 422 V620 H0Z" fill="#153449" fill-opacity="0.61"/>
+  <path d="M0 461 Q166 394 360 408 T 740 440 T 1220 445 V620 H0Z" fill="#153449" fill-opacity="0.70"/>
+  <path d="M0 480 Q166 409 360 420 T 740 456 T 1220 468 V620 H0Z" fill="#153449" fill-opacity="0.79"/>
+  <g transform="translate(0 -42)"><rect x="0" y="0" width="550" height="600" fill="#153449"/>
+  <text x="68" y="108" font-size="25" letter-spacing="6">70 HZ   /   MUSIC</text>
+  <text x="60" y="280" font-size="90" font-weight="bold">晚风航线</text>
+  <text x="66" y="356" font-size="27" letter-spacing="4">器乐短篇   ·   VOL. 02</text>
+  <path d="M70 474h335m-20 -18 20 18-20 18" fill="none" stroke="#fff" stroke-width="3"/></g>
+</svg>

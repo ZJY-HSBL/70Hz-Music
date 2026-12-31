@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.musicserver.mapper.CommentsMapper">
+
+    <resultMap id="CommentMap" type="Comments">
+        <id property="commId" column="comm_id"/>
+        <result property="commDetails" column="comm_details"/>
+        <result property="commTime" column="comm_time"/>
+        <result property="commUserId" column="comm_userid"/>
+        <result property="commTargetId" column="comm_targetid"/>
+        <result property="commType" column="comm_type"/>
+        <result property="isShow" column="is_show"/>
+        <result property="up" column="up"/>
+        <result property="liked" column="liked"/>
+        <association property="user" javaType="User">
+            <id property="userId" column="user_id"/>
+            <result property="userName" column="user_name"/>
+            <result property="userPhoto" column="user_photo"/>
+        </association>
+    </resultMap>
+
+    <select id="queryComments" resultMap="CommentMap">
+        SELECT c.*, u.user_id, u.user_name, u.user_photo,
+               EXISTS(SELECT 1 FROM likecomment l
+                      WHERE l.likecomm_commid = c.comm_id AND l.likecomm_userid = #{viewerId}) AS liked
+        FROM comments c LEFT JOIN user u ON u.user_id = c.comm_userid
+        WHERE c.comm_targetid = #{commTargetId} AND c.comm_type = #{commType} AND c.is_show = 1
+        ORDER BY c.comm_time DESC, c.comm_id DESC
+    </select>
+
+    <select id="countOfComments" parameterType="int" resultType="int">
+        select count(*) from comments where comm_type=#{commType}
+    </select>
+
+    <insert id="addComm" parameterType="Comments">
+        insert into comments (comm_details, comm_time, comm_userid, comm_targetid, comm_type,up,is_show) values (#{commDetails},now(),#{commUserId},#{commTargetId},#{commType},0,1)
+    </insert>
+
+    <update id="addLikeComm" parameterType="Integer">
+        UPDATE comments SET up = up+1 WHERE comm_id = #{commId}
+    </update>
+
+    <update id="delLikeComm" parameterType="Integer">
+        UPDATE comments SET up = GREATEST(up-1,0) WHERE comm_id = #{commId}
+    </update>
+
+</mapper>

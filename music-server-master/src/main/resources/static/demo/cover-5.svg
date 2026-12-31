@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" font-family="sans-serif" fill="white">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9193dd"/><stop offset="1" stop-color="#41368e"/></linearGradient></defs>
+  <rect width="600" height="600" fill="url(#sky)"/>
+  <circle cx="233" cy="293" r="117" fill="#ff9f5c"/>
+  <circle cx="233" cy="293" r="155" stroke="#ff9f5c" stroke-width="2" fill="none" opacity=".6"/>
+  <circle cx="233" cy="293" r="185" stroke="#ff9f5c" stroke-width="1" fill="none" opacity=".5"/>
+  <path d="M0 366 Q190 365 360 348 T 740 360 T 1220 330 V620 H0Z" fill="#181946" fill-opacity="0.25"/>
+  <path d="M0 385 Q190 380 360 360 T 740 376 T 1220 353 V620 H0Z" fill="#181946" fill-opacity="0.34"/>
+  <path d="M0 404 Q190 395 360 372 T 740 392 T 1220 376 V620 H0Z" fill="#181946" fill-opacity="0.43"/>
+  <path d="M0 423 Q190 410 360 384 T 740 408 T 1220 399 V620 H0Z" fill="#181946" fill-opacity="0.52"/>
+  <path d="M0 442 Q190 425 360 396 T 740 424 T 1220 422 V620 H0Z" fill="#181946" fill-opacity="0.61"/>
+  <path d="M0 461 Q190 440 360 408 T 740 440 T 1220 445 V620 H0Z" fill="#181946" fill-opacity="0.70"/>
+  <path d="M0 480 Q190 455 360 420 T 740 456 T 1220 468 V620 H0Z" fill="#181946" fill-opacity="0.79"/>
+  <g transform="translate(0 0)"><text x="38" y="70" fill="#142b42" font-weight="bold" letter-spacing="6" font-size="26">70 HZ   /   05</text></g>
+</svg>
